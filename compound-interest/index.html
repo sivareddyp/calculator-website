@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compound Interest Calculator — Future Value &amp; Growth | Finance Calculators India</title>
+    <meta
+      name="description"
+      content="Calculate compound interest and maturity amount with yearly, half-yearly, quarterly, or monthly compounding. Principal, rate, and tenure in years."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://myfinancecalc.site/compound-interest/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Compound Interest Calculator | Finance Calculators India" />
+    <meta property="og:description" content="Future value with annual, half-yearly, quarterly, or monthly compounding." />
+    <meta property="og:url" content="https://myfinancecalc.site/compound-interest/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#0f1419" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compound Interest Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "description": "Calculate maturity amount using compound interest A = P (1 + r/n)^(n×t).",
+        "url": "https://myfinancecalc.site/compound-interest/"
+      }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1666558520814171"
+      crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" role="banner">
+      <div class="header-inner">
+        <a class="logo" href="../">Finance Calculators India</a>
+        <nav class="nav-main" aria-label="Main">
+          <a href="../emi/">EMI</a>
+          <a href="../gratuity/">Gratuity</a>
+          <a href="../simple-interest/">Simple interest</a>
+          <a href="./" aria-current="page">Compound interest</a>
+          <a href="../sip/">SIP</a>
+          <a href="../retirement/">Retirement</a>
+          <a href="../age/">Age</a>
+          <a href="../bmi/">BMI</a>
+          <a href="../tdee/">TDEE</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Home</a> / <span>Compound interest</span>
+      </nav>
+      <h1 class="page-title">Compound interest calculator</h1>
+      <p class="lead">
+        A = P (1 + r/n)<sup>n×t</sup> where r is nominal annual rate, n is compounding periods per year, t is years.
+      </p>
+      <div class="calculator-panel">
+        <form id="ci-form" novalidate>
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label for="principal">Principal (₹)</label>
+              <input id="principal" name="principal" type="text" inputmode="decimal" placeholder="e.g. 200000" required />
+            </div>
+            <div class="field">
+              <label for="rate">Nominal annual rate (%)</label>
+              <input id="rate" name="rate" type="text" inputmode="decimal" placeholder="e.g. 7.1" required />
+            </div>
+            <div class="field">
+              <label for="years">Time (years)</label>
+              <input id="years" name="years" type="text" inputmode="decimal" placeholder="e.g. 10" required />
+            </div>
+            <div class="field">
+              <label for="frequency">Compounding</label>
+              <select id="frequency" name="frequency">
+                <option value="1">Yearly</option>
+                <option value="2">Half-yearly</option>
+                <option value="4">Quarterly</option>
+                <option value="12" selected>Monthly</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit">Calculate</button>
+            <button type="reset" class="btn-secondary">Reset</button>
+          </div>
+        </form>
+        <div id="ci-result" class="result-box" hidden>
+          <h3>Maturity amount</h3>
+          <p id="ci-value" class="result-value"></p>
+          <div class="result-breakdown">
+            <dl>
+              <dt>Compound interest earned</dt>
+              <dd id="interest-earned"></dd>
+              <dt>Principal</dt>
+              <dd id="principal-out"></dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <section class="prose" aria-labelledby="ci-how">
+        <h2 id="ci-how">About compounding</h2>
+        <p>
+          More frequent compounding increases the effective yield compared to annual compounding at the same nominal rate.
+          Banks and deposits may quote rates differently—always read the product terms.
+        </p>
+      </section>
+    </main>
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <p>Educational use. Not financial advice.</p>
+      </div>
+    </footer>
+    <script src="../js/utils.js"></script>
+    <script>
+      (function () {
+        var form = document.getElementById("ci-form");
+        var box = document.getElementById("ci-result");
+        var FC = window.FinanceCalcUtils;
+
+        function compute(e) {
+          e.preventDefault();
+          var P = FC.parsePositiveNumber(document.getElementById("principal").value);
+          var annual = FC.parsePositiveNumber(document.getElementById("rate").value);
+          var t = FC.parsePositiveNumber(document.getElementById("years").value);
+          var n = parseInt(document.getElementById("frequency").value, 10);
+          if (P === null || annual === null || t === null) {
+            box.hidden = true;
+            return;
+          }
+          var r = annual / 100 / n;
+          var amount = P * Math.pow(1 + r, n * t);
+          var interest = amount - P;
+          document.getElementById("ci-value").textContent = FC.formatINR(amount);
+          document.getElementById("interest-earned").textContent = FC.formatINR(interest);
+          document.getElementById("principal-out").textContent = FC.formatINR(P);
+          box.hidden = false;
+        }
+
+        form.addEventListener("submit", compute);
+        form.addEventListener("reset", function () {
+          box.hidden = true;
+        });
+      })();
+    </script>
+  </body>
+</html>

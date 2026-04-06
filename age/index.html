@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Age Calculator — Years, Months &amp; Days | Finance Calculators India</title>
+    <meta
+      name="description"
+      content="Calculate exact age from date of birth: years, months, days, and total days—with end date included or excluded. Optional “as of” date."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://myfinancecalc.site/age/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Age Calculator | Finance Calculators India" />
+    <meta
+      property="og:description"
+      content="Find your age in years, months, and days from your date of birth."
+    />
+    <meta property="og:url" content="https://myfinancecalc.site/age/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#0f1419" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Age Calculator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "description": "Calculate age in years, months, and days from date of birth with an optional reference date.",
+        "url": "https://myfinancecalc.site/age/"
+      }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1666558520814171"
+      crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" role="banner">
+      <div class="header-inner">
+        <a class="logo" href="../">Finance Calculators India</a>
+        <nav class="nav-main" aria-label="Main">
+          <a href="../emi/">EMI</a>
+          <a href="../gratuity/">Gratuity</a>
+          <a href="../simple-interest/">Simple interest</a>
+          <a href="../compound-interest/">Compound interest</a>
+          <a href="../sip/">SIP</a>
+          <a href="../retirement/">Retirement</a>
+          <a href="./" aria-current="page">Age</a>
+          <a href="../bmi/">BMI</a>
+          <a href="../tdee/">TDEE</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Home</a> / <span>Age calculator</span>
+      </nav>
+      <h1 class="page-title">Age calculator</h1>
+      <p class="lead">
+        Enter your date of birth and, if you like, a reference date (“as of”). You get age in calendar years, months, and
+        days, plus total days—with your choice to include or exclude the end date in that count.
+      </p>
+      <div class="calculator-panel">
+        <form id="age-form" novalidate>
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label for="birth">Date of birth</label>
+              <input id="birth" name="birth" type="date" required />
+            </div>
+            <div class="field">
+              <label for="asof">As of (optional)</label>
+              <input id="asof" name="asof" type="date" />
+              <small>Defaults to today if left empty.</small>
+            </div>
+          </div>
+          <div class="field field-checkbox">
+            <span class="field-label" id="end-date-label">Total days count</span>
+            <div class="radio-row" role="group" aria-labelledby="end-date-label">
+              <label class="choice">
+                <input type="radio" name="end-date" id="end-exclude" value="exclude" checked />
+                Exclude end date
+              </label>
+              <label class="choice">
+                <input type="radio" name="end-date" id="end-include" value="include" />
+                Include end date
+              </label>
+            </div>
+            <small
+              >Exclude: days from birth up to but not including “as of”. Include: add one day so both the first and last
+              calendar days count.</small
+            >
+          </div>
+          <div class="btn-row">
+            <button type="submit">Calculate age</button>
+            <button type="reset" class="btn-secondary">Reset</button>
+          </div>
+        </form>
+        <div id="age-result" class="result-box" hidden>
+          <h3>Your age</h3>
+          <p id="age-ymd" class="result-value"></p>
+          <div class="result-breakdown">
+            <dl>
+              <dt id="age-total-days-caption">Total days</dt>
+              <dd id="age-total-days"></dd>
+              <dt>Day of week (birth)</dt>
+              <dd id="age-birth-weekday"></dd>
+            </dl>
+            <p id="age-note" style="margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--text-muted)"></p>
+          </div>
+        </div>
+      </div>
+      <section class="prose" aria-labelledby="age-how">
+        <h2 id="age-how">How it works</h2>
+        <p>
+          Age is counted in whole calendar years, then months, then days from your birthday to the reference date. For
+          “total days”, choose whether the “as of” day is counted: excluded means the gap in calendar days only; included
+          means that day is part of the count (adds one day).
+        </p>
+      </section>
+    </main>
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <p>For personal use. Dates use your browser’s local calendar.</p>
+      </div>
+    </footer>
+    <style>
+      .field-label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 0.35rem;
+      }
+      .radio-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 1.5rem;
+        margin-top: 0.25rem;
+      }
+      .choice {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.95rem;
+        font-weight: 400;
+        color: var(--text);
+        cursor: pointer;
+      }
+      .choice input[type="radio"] {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        accent-color: #0ea5e9;
+      }
+    </style>
+    <script src="../js/utils.js"></script>
+    <script>
+      (function () {
+        var form = document.getElementById("age-form");
+        var box = document.getElementById("age-result");
+        var asofInput = document.getElementById("asof");
+        var FC = window.FinanceCalcUtils;
+
+        function padDate(d) {
+          var y = d.getFullYear();
+          var m = String(d.getMonth() + 1).padStart(2, "0");
+          var day = String(d.getDate()).padStart(2, "0");
+          return y + "-" + m + "-" + day;
+        }
+
+        function parseDateInput(el) {
+          if (!el || !el.value) return null;
+          var parts = el.value.split("-");
+          if (parts.length !== 3) return null;
+          var y = parseInt(parts[0], 10);
+          var mo = parseInt(parts[1], 10) - 1;
+          var da = parseInt(parts[2], 10);
+          var dt = new Date(y, mo, da);
+          if (dt.getFullYear() !== y || dt.getMonth() !== mo || dt.getDate() !== da) return null;
+          return dt;
+        }
+
+        function calendarAge(birth, asOf) {
+          var y = asOf.getFullYear() - birth.getFullYear();
+          var m = asOf.getMonth() - birth.getMonth();
+          var d = asOf.getDate() - birth.getDate();
+          if (d < 0) {
+            m--;
+            var prevMonthLast = new Date(asOf.getFullYear(), asOf.getMonth(), 0);
+            d += prevMonthLast.getDate();
+          }
+          if (m < 0) {
+            y--;
+            m += 12;
+          }
+          return { years: y, months: m, days: d };
+        }
+
+        function totalDaysBetween(a, b) {
+          var ua = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+          var ub = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+          return Math.round((ub - ua) / 86400000);
+        }
+
+        function weekdayLong(d) {
+          return new Intl.DateTimeFormat("en-IN", { weekday: "long" }).format(d);
+        }
+
+        asofInput.value = padDate(new Date());
+
+        function compute(e) {
+          e.preventDefault();
+          var birth = parseDateInput(document.getElementById("birth"));
+          var asofVal = asofInput.value.trim();
+          var asOf;
+          if (!asofVal) {
+            var now = new Date();
+            asOf = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          } else {
+            asOf = parseDateInput(asofInput);
+          }
+          if (!birth || !asOf) {
+            box.hidden = true;
+            return;
+          }
+          if (totalDaysBetween(birth, asOf) < 0) {
+            document.getElementById("age-ymd").textContent = "—";
+            document.getElementById("age-total-days").textContent = "—";
+            document.getElementById("age-total-days-caption").textContent = "Total days";
+            document.getElementById("age-birth-weekday").textContent = "—";
+            document.getElementById("age-note").textContent = "The “as of” date must be on or after your date of birth.";
+            box.hidden = false;
+            return;
+          }
+          var age = calendarAge(birth, asOf);
+          var gap = totalDaysBetween(birth, asOf);
+          var includeEnd = document.getElementById("end-include").checked;
+          var total = gap + (includeEnd ? 1 : 0);
+          document.getElementById("age-total-days-caption").textContent = includeEnd
+            ? "Total days (end date included)"
+            : "Total days (end date excluded)";
+          var parts = [];
+          if (age.years) parts.push(age.years + (age.years === 1 ? " year" : " years"));
+          if (age.months) parts.push(age.months + (age.months === 1 ? " month" : " months"));
+          if (age.days || parts.length === 0) parts.push(age.days + (age.days === 1 ? " day" : " days"));
+          document.getElementById("age-ymd").textContent = parts.join(", ");
+          document.getElementById("age-total-days").textContent = FC.formatNumber(total, 0) + " days";
+          document.getElementById("age-birth-weekday").textContent = weekdayLong(birth);
+          var refStr = asofVal ? "selected date" : "today";
+          document.getElementById("age-note").textContent =
+            "Age as of " + refStr + " (" + padDate(asOf) + "). Day count: " + (includeEnd ? "includes" : "excludes") + " end date.";
+          box.hidden = false;
+        }
+
+        form.addEventListener("submit", compute);
+        form.addEventListener("reset", function () {
+          box.hidden = true;
+          document.getElementById("end-exclude").checked = true;
+          setTimeout(function () {
+            asofInput.value = padDate(new Date());
+          }, 0);
+        });
+      })();
+    </script>
+  </body>
+</html>

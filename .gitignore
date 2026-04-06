@@ -1,0 +1,247 @@
+# Git Ignore File for Calculator Website Project
+# This file specifies which files and directories Git should ignore
+
+# ============================================================================
+# IDE AND EDITOR FILES
+# ============================================================================
+
+# JetBrains IDEs (IntelliJ IDEA, WebStorm, etc.)
+.idea/
+*.iml
+*.iws
+*.ipr
+*.ids
+*.orig
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# Nano
+.nano_history
+
+# ============================================================================
+# OS-SPECIFIC FILES
+# ============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ============================================================================
+# DEPENDENCY AND PACKAGE MANAGEMENT
+# ============================================================================
+
+# Node.js
+node_modules/
+npm-debug.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.eslintcache
+package-lock.json
+yarn.lock
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ============================================================================
+# BUILD AND OUTPUT FILES
+# ============================================================================
+
+# Build directories
+dist/
+build/
+target/
+bin/
+out/
+
+# Compiled files
+*.class
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.dll
+
+# ============================================================================
+# ENVIRONMENT AND CONFIGURATION
+# ============================================================================
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.production.local
+.env.test.local
+
+# Configuration files (if any)
+config.local.js
+config.local.json
+
+# Sensitive information
+*.key
+*.pem
+*.crt
+*.p12
+secrets.txt
+credentials.json
+
+# ============================================================================
+# TEMPORARY AND CACHE FILES
+# ============================================================================
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.cache
+.cache/
+
+# System files
+*.log
+logs/
+*.log.*
+
+# Compiled CSS/JS (if using a build process)
+css/*.min.css
+js/*.min.js
+
+# ============================================================================
+# TESTING AND COVERAGE
+# ============================================================================
+
+# Test coverage
+coverage/
+.coverage
+.nyc_output/
+htmlcov/
+
+# Test results
+test-results.xml
+junit.xml
+
+# ============================================================================
+# DATABASE FILES
+# ============================================================================
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+
+# ============================================================================
+# DOCUMENTATION AND NOTES
+# ============================================================================
+
+# Local notes and markdown files (will be excluded below)
+*.md
+NOTES.md
+LOCAL_*.md
+*.draft.md
+
+# ============================================================================
+# DEPLOYMENT AND SERVER
+# ============================================================================
+
+# Server-specific files
+.htpasswd
+.htaccess.local
+
+# Deployment files
+deploy.log
+*.zip
+*.tar
+*.tar.gz
+
+# ============================================================================
+# PROJECT-SPECIFIC (Optional)
+# ============================================================================
+
+# Backups of original files
+*.backup.html
+*.original
+
+# Local testing files
+test-local/
+local-test/
+
+# ============================================================================
+# EXCEPTIONS - Files that SHOULD be tracked
+# ============================================================================
+
+# Git will track these even if they match patterns above
+!.gitkeep
+!.gitattributes
+!.editorconfig
+
+
+# Keep site configuration files
+!sitemap.xml
+!robots.txt
+!ads.txt
+
+# Keep root .htaccess if present
+!.htaccess
+
+# ============================================================================
+# EOF
+# ============================================================================
+

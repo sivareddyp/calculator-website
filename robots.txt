@@ -1,0 +1,5 @@
+# https://myfinancecalc.site
+User-agent: *
+Allow: /
+
+Sitemap: https://myfinancecalc.site/sitemap.xml

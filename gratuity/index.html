@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gratuity Calculator India — Estimate Gratuity (₹) | Finance Calculators India</title>
+    <meta
+      name="description"
+      content="Estimate gratuity under the Payment of Gratuity Act style formula: (last drawn salary × 15 × years of service) ÷ 26. For illustration only."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://myfinancecalc.site/gratuity/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Gratuity Calculator India | Finance Calculators India" />
+    <meta property="og:description" content="Estimate gratuity from last drawn salary (basic + DA) and years of service." />
+    <meta property="og:url" content="https://myfinancecalc.site/gratuity/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#0f1419" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Gratuity Calculator India",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "description": "Estimate gratuity using a common Indian statutory-style formula for covered employees.",
+        "url": "https://myfinancecalc.site/gratuity/"
+      }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1666558520814171"
+      crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" role="banner">
+      <div class="header-inner">
+        <a class="logo" href="../">Finance Calculators India</a>
+        <nav class="nav-main" aria-label="Main">
+          <a href="../emi/">EMI</a>
+          <a href="./" aria-current="page">Gratuity</a>
+          <a href="../simple-interest/">Simple interest</a>
+          <a href="../compound-interest/">Compound interest</a>
+          <a href="../sip/">SIP</a>
+          <a href="../retirement/">Retirement</a>
+          <a href="../age/">Age</a>
+          <a href="../bmi/">BMI</a>
+          <a href="../tdee/">TDEE</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Home</a> / <span>Gratuity calculator</span>
+      </nav>
+      <h1 class="page-title">Gratuity calculator (India)</h1>
+      <p class="lead">
+        Uses the widely used formula (last drawn salary × 15 × completed years) ÷ 26, where “last drawn salary” is typically
+        basic + dearness allowance. Eligibility and caps depend on law and employer policy—this is an estimate only.
+      </p>
+      <div class="calculator-panel">
+        <form id="gratuity-form" novalidate>
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label for="salary">Last drawn salary — basic + DA (₹ / month)</label>
+              <input id="salary" name="salary" type="text" inputmode="decimal" placeholder="e.g. 85000" required />
+            </div>
+            <div class="field">
+              <label for="years">Years of service</label>
+              <input id="years" name="years" type="text" inputmode="decimal" placeholder="e.g. 12" required />
+              <small>Completed years as per gratuity rules (often rounded per statute).</small>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit">Calculate gratuity</button>
+            <button type="reset" class="btn-secondary">Reset</button>
+          </div>
+        </form>
+        <div id="gratuity-result" class="result-box" hidden>
+          <h3>Estimated gratuity</h3>
+          <p id="gratuity-value" class="result-value"></p>
+          <div class="result-breakdown">
+            <p id="gratuity-note" style="margin: 0; font-size: 0.9rem; color: var(--text-muted)"></p>
+          </div>
+        </div>
+      </div>
+      <section class="prose" aria-labelledby="gratuity-how">
+        <h2 id="gratuity-how">Formula (illustrative)</h2>
+        <p>
+          Gratuity ≈ (Salary × 15 × Years) ÷ 26. A tax-exempt limit and other conditions may apply under the Income-tax Act;
+          verify with a qualified professional.
+        </p>
+      </section>
+    </main>
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <p>Illustrative only. Not legal or tax advice.</p>
+      </div>
+    </footer>
+    <script src="../js/utils.js"></script>
+    <script>
+      (function () {
+        var form = document.getElementById("gratuity-form");
+        var box = document.getElementById("gratuity-result");
+        var FC = window.FinanceCalcUtils;
+
+        function compute(e) {
+          e.preventDefault();
+          var salary = FC.parsePositiveNumber(document.getElementById("salary").value);
+          var years = FC.parsePositiveNumber(document.getElementById("years").value);
+          if (salary === null || years === null) {
+            box.hidden = true;
+            return;
+          }
+          var completedYears = Math.floor(years);
+          if (completedYears < 5) {
+            document.getElementById("gratuity-value").textContent = FC.formatINR(0);
+            document.getElementById("gratuity-note").textContent =
+              "Many employers require at least 5 years of continuous service (subject to exceptions). Check your rules.";
+            box.hidden = false;
+            return;
+          }
+          var amount = (salary * 15 * completedYears) / 26;
+          document.getElementById("gratuity-value").textContent = FC.formatINR(amount);
+          document.getElementById("gratuity-note").textContent =
+            "Based on " + completedYears + " completed year(s). Rounding and ceilings may apply in practice.";
+          box.hidden = false;
+        }
+
+        form.addEventListener("submit", compute);
+        form.addEventListener("reset", function () {
+          box.hidden = true;
+        });
+      })();
+    </script>
+  </body>
+</html>

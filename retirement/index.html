@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Retirement Calculator — Corpus at Retirement &amp; Savings Plan | Finance Calculators India</title>
+    <meta
+      name="description"
+      content="Estimate your retirement corpus in India: current savings, monthly contribution, expected return, and years until retirement. See projected value and gains."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://myfinancecalc.site/retirement/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Retirement Calculator | Finance Calculators India" />
+    <meta
+      property="og:description"
+      content="Project retirement corpus from current savings, monthly SIP, return, and retirement age."
+    />
+    <meta property="og:url" content="https://myfinancecalc.site/retirement/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#0f1419" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Retirement Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "description": "Estimate retirement corpus from lump sum, monthly contributions, and expected return until retirement.",
+        "url": "https://myfinancecalc.site/retirement/"
+      }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1666558520814171"
+      crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" role="banner">
+      <div class="header-inner">
+        <a class="logo" href="../">Finance Calculators India</a>
+        <nav class="nav-main" aria-label="Main">
+          <a href="../emi/">EMI</a>
+          <a href="../gratuity/">Gratuity</a>
+          <a href="../simple-interest/">Simple interest</a>
+          <a href="../compound-interest/">Compound interest</a>
+          <a href="../sip/">SIP</a>
+          <a href="./" aria-current="page">Retirement</a>
+          <a href="../age/">Age</a>
+          <a href="../bmi/">BMI</a>
+          <a href="../tdee/">TDEE</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Home</a> / <span>Retirement calculator</span>
+      </nav>
+      <h1 class="page-title">Retirement calculator</h1>
+      <p class="lead">
+        Projects your corpus at retirement from today’s savings and a steady monthly contribution, compounded monthly.
+        Assumes a constant return; real returns vary. Does not model tax, inflation, or withdrawals after retirement.
+      </p>
+      <div class="calculator-panel">
+        <form id="retirement-form" novalidate>
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label for="current-age">Your current age</label>
+              <input id="current-age" name="current-age" type="text" inputmode="numeric" placeholder="e.g. 35" required />
+            </div>
+            <div class="field">
+              <label for="retire-age">Planned retirement age</label>
+              <input id="retire-age" name="retire-age" type="text" inputmode="numeric" placeholder="e.g. 60" required />
+            </div>
+            <div class="field">
+              <label for="corpus">Current retirement savings (₹)</label>
+              <input id="corpus" name="corpus" type="text" inputmode="decimal" placeholder="0 if none" value="0" />
+            </div>
+            <div class="field">
+              <label for="monthly">Monthly contribution (₹)</label>
+              <input id="monthly" name="monthly" type="text" inputmode="decimal" placeholder="0 if none" value="0" />
+              <small>Regular investment until retirement (e.g. NPS, EPF voluntary, mutual fund SIP).</small>
+            </div>
+            <div class="field">
+              <label for="rate">Expected annual return (%)</label>
+              <input id="rate" name="rate" type="text" inputmode="decimal" placeholder="e.g. 10" required />
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit">Calculate</button>
+            <button type="reset" class="btn-secondary">Reset</button>
+          </div>
+        </form>
+        <div id="retirement-result" class="result-box" hidden>
+          <h3>Estimated corpus at retirement</h3>
+          <p id="fv-value" class="result-value"></p>
+          <div class="result-breakdown">
+            <dl>
+              <dt>Years to retirement</dt>
+              <dd id="years-out"></dd>
+              <dt>Total you put in</dt>
+              <dd id="total-invested"></dd>
+              <dt>Estimated gains</dt>
+              <dd id="gains"></dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <section class="prose" aria-labelledby="ret-how">
+        <h2 id="ret-how">How this works</h2>
+        <p>
+          Your existing corpus grows as a lump sum. Each monthly contribution is treated like an end-of-month SIP for the
+          remaining months until retirement. The same expected return is applied throughout the accumulation phase.
+        </p>
+      </section>
+    </main>
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <p>Illustrative only. Not financial or tax advice.</p>
+      </div>
+    </footer>
+    <script src="../js/utils.js"></script>
+    <script>
+      (function () {
+        var form = document.getElementById("retirement-form");
+        var box = document.getElementById("retirement-result");
+        var FC = window.FinanceCalcUtils;
+
+        function parseAge(raw) {
+          var n = parseInt(String(raw).trim(), 10);
+          if (Number.isNaN(n) || n < 1 || n > 120) return null;
+          return n;
+        }
+
+        function parseNonNegative(raw) {
+          if (raw === undefined || raw === null || String(raw).trim() === "") return 0;
+          var n = parseFloat(String(raw).replace(/,/g, ""));
+          if (Number.isNaN(n) || n < 0) return null;
+          return n;
+        }
+
+        function compute(e) {
+          e.preventDefault();
+          var age = parseAge(document.getElementById("current-age").value);
+          var retire = parseAge(document.getElementById("retire-age").value);
+          var PV = parseNonNegative(document.getElementById("corpus").value);
+          var PMT = parseNonNegative(document.getElementById("monthly").value);
+          var annual = FC.parsePositiveNumber(document.getElementById("rate").value);
+          if (age === null || retire === null || PV === null || PMT === null || annual === null) {
+            box.hidden = true;
+            return;
+          }
+          if (retire <= age) {
+            box.hidden = true;
+            return;
+          }
+          if (PV === 0 && PMT === 0) {
+            box.hidden = true;
+            return;
+          }
+          var years = retire - age;
+          var n = years * 12;
+          var r = annual / 12 / 100;
+          var fv;
+          if (r === 0) {
+            fv = PV + PMT * n;
+          } else {
+            var growth = Math.pow(1 + r, n);
+            fv = PV * growth + (PMT * (growth - 1)) / r;
+          }
+          var totalIn = PV + PMT * n;
+          var gains = fv - totalIn;
+          document.getElementById("fv-value").textContent = FC.formatINR(fv);
+          document.getElementById("years-out").textContent = FC.formatNumber(years, 0) + " years (" + FC.formatNumber(n, 0) + " months)";
+          document.getElementById("total-invested").textContent = FC.formatINR(totalIn);
+          document.getElementById("gains").textContent = FC.formatINR(gains);
+          box.hidden = false;
+        }
+
+        form.addEventListener("submit", compute);
+        form.addEventListener("reset", function () {
+          document.getElementById("corpus").value = "0";
+          document.getElementById("monthly").value = "0";
+          box.hidden = true;
+        });
+      })();
+    </script>
+  </body>
+</html>

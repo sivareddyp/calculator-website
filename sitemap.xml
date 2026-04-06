@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Home Page -->
+  <url>
+    <loc>https://myfinancecalc.site/</loc>
+    <lastmod>2026-04-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <!-- EMI Calculator -->
+  <url>
+    <loc>https://myfinancecalc.site/emi/</loc>
+    <lastmod>2026-04-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <!-- Gratuity Calculator -->
+  <url>
+    <loc>https://myfinancecalc.site/gratuity/</loc>
+    <lastmod>2026-04-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <!-- Simple Interest Calculator -->
+  <url>
+    <loc>https://myfinancecalc.site/simple-interest/</loc>
+    <lastmod>2026-04-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <!-- Compound Interest Calculator -->
+  <url>
+    <loc>https://myfinancecalc.site/compound-interest/</loc>
+    <lastmod>2026-04-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <!-- SIP Calculator -->
+  <url>
+    <loc>https://myfinancecalc.site/sip/</loc>
+    <lastmod>2026-04-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <!-- Retirement Calculator -->
+  <url>
+    <loc>https://myfinancecalc.site/retirement/</loc>
+    <lastmod>2026-04-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <!-- Age Calculator -->
+  <url>
+    <loc>https://myfinancecalc.site/age/</loc>
+    <lastmod>2026-04-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <!-- BMI Calculator -->
+  <url>
+    <loc>https://myfinancecalc.site/bmi/</loc>
+    <lastmod>2026-04-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <!-- TDEE Calculator -->
+  <url>
+    <loc>https://myfinancecalc.site/tdee/</loc>
+    <lastmod>2026-04-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+</urlset>
